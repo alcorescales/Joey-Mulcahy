@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI Money-Making Training | Joey Mulcahy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --accent: #7C3AED;
+      --accent-light: #9B59FF;
+      --accent-bright: #C084FC;
+      --accent-glow: rgba(124,58,237,0.45);
+      --bg: #08060f;
+      --bg2: #0d0a18;
+      --bg3: #130f22;
+      --text: #ede9f8;
+      --text2: #a89fc8;
+      --text3: #6b6085;
+      --border: #1e1833;
+      --card: #100d1e;
+      --shadow: 0 4px 32px rgba(124,58,237,0.18);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+    .container-wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+    /* ─── STICKY TOP BAR ─── */
+    #topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 0;
+      border-bottom: 2px solid var(--accent-bright);
+    }
+    #topbar .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .pulse-dot {
+      width: 9px; height: 9px;
+      background: #ff4d4d;
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+      flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); box-shadow: 0 0 0 0 rgba(255,77,77,0.7); }
+      50% { opacity:0.8; transform:scale(1.2); box-shadow: 0 0 0 6px rgba(255,77,77,0); }
+    }
+    .topbar-date { font-size: 13px; font-weight: 600; opacity: 0.9; }
+    .topbar-urgency { font-size: 12px; font-weight: 700; background: #fff; color: var(--accent); padding: 4px 12px; border-radius: 50px; letter-spacing: 0.5px; }
+
+    /* ─── HERO ─── */
+    #hero {
+      background: linear-gradient(160deg, #06040e 0%, #0e0820 50%, #06040e 100%);
+      padding: 72px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,58,237,0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 60px;
+      background: var(--bg);
+      clip-path: ellipse(55% 100% at 50% 100%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent-bright);
+      border: 1.5px solid var(--accent-bright);
+      padding: 5px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-headline {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(44px, 7vw, 80px);
+      line-height: 1.05;
+      color: #fff;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    .hero-headline .hl { color: var(--accent-bright); }
+
+    .hero-sub {
+      font-size: clamp(16px, 2.2vw, 19px);
+      color: rgba(255,255,255,0.75);
+      max-width: 600px;
+      margin-bottom: 36px;
+      line-height: 1.65;
+    }
+
+    .vsl-wrap {
+      background: #000;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--accent-light);
+      box-shadow: 0 0 60px rgba(124,58,237,0.5), 0 24px 64px rgba(0,0,0,0.5);
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 16px 36px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 0 0 var(--accent-glow);
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px var(--accent-glow), 0 0 0 4px rgba(192,132,252,0.2);
+      background: var(--accent-light);
+    }
+    .btn-lg { font-size: 17px; padding: 20px 48px; border-radius: 10px; }
+
+    .event-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .event-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.8);
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .event-item .ico { font-size: 18px; }
+
+    /* countdown */
+    .countdown {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .cd-unit {
+      text-align: center;
+      min-width: 68px;
+      background: rgba(255,255,255,0.08);
+      border: 1.5px solid var(--accent-bright);
+      border-top: 3px solid var(--accent-bright);
+      border-radius: 8px;
+      padding: 10px 12px 8px;
+    }
+    .cd-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      line-height: 1;
+      color: var(--accent-bright);
+    }
+    .cd-label { font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+
+    .scarcity {
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffc947;
+      margin-top: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .social-proof-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+    .avatar-stack { display: flex; }
+    .avatar-stack img, .avatar-stack .av {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      margin-left: -10px;
+      object-fit: cover;
+      background: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: #fff;
+    }
+    .avatar-stack :first-child { margin-left: 0; }
+    .stars { color: #ffc947; font-size: 16px; }
+    .proof-text { font-size: 14px; color: rgba(255,255,255,0.75); font-weight: 500; }
+
+    /* ─── SECTION COMMON ─── */
+    section { padding: 80px 0; }
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .section-h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .section-h2 .hl { color: var(--accent); }
+    .section-sub {
+      font-size: 17px;
+      color: var(--text2);
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 48px;
+    }
+
+    /* ─── AGENDA ─── */
+    #agenda { background: var(--bg2); }
+    .agenda-grid { display: grid; gap: 20px; }
+    .agenda-item {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 20px;
+      align-items: start;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 24px 24px 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    .agenda-item:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .agenda-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 32px;
+      color: var(--accent);
+      line-height: 1;
+      padding-top: 2px;
+    }
+    .agenda-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .agenda-desc { font-size: 14px; color: var(--text2); line-height: 1.6; }
+
+    /* ─── HOST ─── */
+    #host { background: var(--bg2); }
+    .host-inner {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .host-photo-wrap {
+      position: relative;
+    }
+    .host-photo {
+      width: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      aspect-ratio: 1/1;
+      border: 3px solid var(--accent-light);
+      box-shadow: 0 20px 60px rgba(21,101,192,0.2);
+      display: block;
+    }
+    .host-initials {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 16px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 80px;
+      color: #fff;
+      border: 3px solid var(--accent-light);
+    }
+    .host-badge {
+      position: absolute;
+      bottom: 16px; right: 16px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .host-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(42px, 5vw, 60px);
+      line-height: 1;
+      color: var(--text);
+      letter-spacing: -1px;
+      margin-bottom: 8px;
+    }
+    .host-tagline {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .host-bio {
+      font-size: 15px;
+      color: var(--text2);
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+    .host-bio p + p { margin-top: 14px; }
+    .stat-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .stat-box {
+      flex: 1;
+      min-width: 120px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .stat-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      color: var(--accent-bright);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 12px; font-weight: 600; color: var(--text3); letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--bg2); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .testi-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .testi-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .testi-video {
+      position: relative;
+      background: #0d1a35;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .testi-video-label {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .play-btn {
+      width: 56px; height: 56px;
+      background: rgba(255,255,255,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+    }
+    .testi-video:hover .play-btn { transform: scale(1.1); }
+    .result-badge {
+      position: absolute;
+      bottom: 12px; right: 12px;
+      background: #22c55e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+      letter-spacing: 0.5px;
+    }
+    .testi-body { padding: 20px; }
+    .testi-stars { color: #ffc947; font-size: 15px; margin-bottom: 10px; }
+    .testi-quote { font-size: 14px; color: var(--text2); line-height: 1.65; margin-bottom: 14px; }
+    .testi-quote strong { color: var(--accent); }
+    .testi-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .testi-role { font-size: 12px; color: var(--text3); }
+
+    /* ─── REGISTER ─── */
+    #register { background: linear-gradient(160deg, #06040e, #0e0820); padding: 80px 0; }
+    .register-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .register-wrap .section-h2 { color: #fff; }
+    .register-wrap .section-sub { color: rgba(255,255,255,0.7); margin: 0 auto 32px; }
+    .form-card {
+      background: #100d1e;
+      border: 1px solid #1e1833;
+      border-radius: 18px;
+      padding: 40px 36px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 60px rgba(124,58,237,0.15);
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .form-card h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: var(--text);
+      margin-bottom: 24px;
+      text-align: left;
+    }
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text2); margin-bottom: 6px; letter-spacing: 0.3px; }
+    .form-group input {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text);
+      background: #0c0c0c;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
+    }
+    .optional-tag { font-size: 11px; color: var(--text3); font-weight: 400; margin-left: 6px; }
+    .form-btn {
+      width: 100%;
+      padding: 18px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 8px 32px var(--accent-glow);
+      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+    .form-btn:hover { transform: translateY(-2px); background: var(--accent-light); box-shadow: 0 12px 40px rgba(124,58,237,0.55); }
+    .privacy { font-size: 12px; color: var(--text3); margin-top: 14px; text-align: center; line-height: 1.5; }
+
+    /* ─── FINAL CTA ─── */
+    #finalcta { background: var(--bg3); text-align: center; padding: 80px 0; }
+    .finalcta-inner { max-width: 640px; margin: 0 auto; }
+    .finalcta-h { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(30px,4vw,46px); letter-spacing: -0.5px; line-height: 1.1; margin-bottom: 18px; }
+    .finalcta-sub { font-size: 17px; color: var(--text2); margin-bottom: 32px; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #080f1e;
+      color: rgba(255,255,255,0.5);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .footer-tagline { color: rgba(255,255,255,0.75); font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+    .footer-disclaimer { font-size: 11px; max-width: 700px; margin: 12px auto 0; opacity: 0.55; line-height: 1.6; }
+
+    /* ─── SCROLL ANIMATIONS ─── */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .host-inner { grid-template-columns: 1fr; }
+      .host-photo-wrap { max-width: 260px; margin: 0 auto; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 28px 20px; }
+      #topbar .inner { flex-direction: column; align-items: flex-start; gap: 6px; }
+    }
+    @media (max-width: 480px) {
+      section { padding: 56px 0; }
+      .hero-headline { font-size: 38px; }
+      .countdown { gap: 8px; }
+      .cd-unit { min-width: 58px; padding: 8px 10px 6px; }
+      .cd-num { font-size: 28px; }
+      .stat-row { flex-direction: column; }
+      .event-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── SECTION 1: STICKY TOP BAR ── -->
+  <div id="topbar">
+    <div class="container inner">
+      <div class="live-pill">
+        <span class="pulse-dot"></span>
+        LIVE TRAINING
+      </div>
+      <div class="topbar-date">📅 Limited — Next Live Cohort Opening Soon</div>
+      <div class="topbar-urgency">⚡ Only 47 Spots Remaining — Page Closes When Full</div>
+    </div>
+  </div>
+
+  <!-- ── SECTION 2: HERO ── -->
+  <section id="hero">
+    <div class="container" style="text-align:center; position:relative; z-index:1;">
+      <div class="eyebrow">Free AI Money-Making Training</div>
+      <h1 class="hero-headline">
+        The New <span class="hl">$10K/Month Skill</span><br>
+        Brands Are Desperately<br>
+        <span class="hl">Paying For Right Now</span>
+      </h1>
+      <p class="hero-sub" style="margin: 0 auto 32px;">
+        Discover how everyday people with zero experience are charging brands $500–$5,000/month to produce AI-generated ads & UGC — and how you can launch this income stream in the next 30 days.
+      </p>
+
+      <!-- VSL -->
+      <div class="vsl-wrap">
+        <div style="position: relative; padding-bottom: 47.708333333333336%; height: 0;">
+          <iframe src="https://www.loom.com/embed/ce73a3c7382e4431b3fb2c5cac9b81ad"
+            frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen
+            style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+          </iframe>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:20px;">
+        <a href="#register" class="btn btn-lg">GET MY FREE ACCESS →</a>
+      </div>
+
+      <!-- Event details -->
+      <div class="event-row" style="justify-content:center; margin-top:36px;">
+        <div class="event-item"><span class="ico">📅</span> Next Live Training Cohort</div>
+        <div class="event-item"><span class="ico">🕗</span> 8:00 PM ET</div>
+        <div class="event-item"><span class="ico">💻</span> Online — 100% Free</div>
+      </div>
+
+      <!-- Countdown -->
+      <div class="countdown" style="justify-content:center; margin-top:20px;">
+        <div class="cd-unit"><div class="cd-num" id="cd-days">00</div><div class="cd-label">Days</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-hours">00</div><div class="cd-label">Hours</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-mins">00</div><div class="cd-label">Mins</div></div>
+        <div class="cd-unit"><div class="cd-num" id="cd-secs">00</div><div class="cd-label">Secs</div></div>
+      </div>
+
+      <a href="#register" class="btn btn-lg" style="margin-top:28px;">JOIN THE TRAINING →</a>
+      <p class="scarcity">⚠️ Only 47 seats. No replay. Register now or miss this cohort.</p>
+
+      <!-- Social proof -->
+      <div class="social-proof-bar" style="justify-content:center; margin-top:24px;">
+        <div class="avatar-stack">
+          <div class="av">AK</div>
+          <div class="av">ML</div>
+          <div class="av">ST</div>
+          <div class="av">RJ</div>
+          <div class="av">+</div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <div class="proof-text">1,200+ creators already using Joey's AI workflow to make money</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 3: AGENDA ── -->
+  <section id="agenda">
+    <div class="container">
+      <div class="section-label">What You'll Learn</div>
+      <h2 class="section-h2">5 Money-Making Secrets Inside the <span class="hl">Free Training</span></h2>
+      <p class="section-sub">60 minutes. Zero fluff. Walk away with a business you can launch this week.</p>
+      <div class="agenda-grid">
+        <div class="agenda-item">
+          <div class="agenda-num">01</div>
+          <div>
+            <div class="agenda-title">The AI Model Testing Workflow</div>
+            <p class="agenda-desc">Discover how to rapidly test multiple AI models side-by-side to find the creative output that performs best for your brand. You'll leave with a repeatable process that cuts your production time in half.</p>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">02</div>
+          <div>
+            <div class="agenda-title">The AI Hook Guide: Stopping the Scroll</div>
+            <p class="agenda-desc">Learn the exact AI-assisted formula Joey uses to write first-three-second hooks that stop thumbs and drive clicks. You'll understand why 90% of AI-generated ads fail and exactly how to fix it.</p>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">03</div>
+          <div>
+            <div class="agenda-title">The AI Product UGC Workflow</div>
+            <p class="agenda-desc">See how to produce professional-grade user-generated content using AI — without hiring influencers or owning a studio. This workflow alone can replace thousands of dollars in monthly content spend.</p>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">04</div>
+          <div>
+            <div class="agenda-title">Turning Creative Into Cash: The Monetization Path</div>
+            <p class="agenda-desc">Understand the three clearest ways creators and entrepreneurs are making real income with AI creative services right now. By the end of this session you'll know exactly which path fits your situation.</p>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">05</div>
+          <div>
+            <div class="agenda-title">The Inner Circle: Exclusive Workflow Access</div>
+            <p class="agenda-desc">Get an exclusive preview of the Inner Circle — the resource hub where Joey drops his latest AI workflows, templates, and guides the moment they're built. Attendees receive a special access offer not available anywhere else.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 4: HOST ── -->
+  <section id="host">
+    <div class="container">
+      <div class="host-inner">
+        <div class="host-photo-wrap">
+          <img
+            src="https://instagram.fpnq2-2.fna.fbcdn.net/v/t51.82787-19/610717788_17925940524193402_6802409821091367089_n.jpg?efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLmRqYW5nby4xMDcxLmMyIn0&_nc_ht=instagram.fpnq2-2.fna.fbcdn.net&_nc_cat=1&_nc_oc=Q6cZ2QGYbvbUojZ4AGO2o9HLNk3fnvn8bwsUzsE_BSgKcp4-3gKNTVfKF6oMDot19tbKCSY&_nc_ohc=tZgj0LYCd7MQ7kNvwG78k8q&_nc_gid=c2jNVv2EwEELo1d2cV1XWA&edm=APoiHPcBAAAA&ccb=7-5&oh=00_Afw1PWvBgGWH8w5Ts883VaHeHrjgYo-Yebm__CycWQVPHQ&oe=69B74935&_nc_sid=22de04"
+            alt="Joey Mulcahy"
+            class="host-photo"
+            onerror="this.style.display='none'; document.getElementById('host-initials').style.display='flex';"
+          />
+          <div id="host-initials" class="host-initials" style="display:none;">JM</div>
+          <div class="host-badge">AI Creative Expert</div>
+        </div>
+        <div>
+          <div class="section-label">Your Host</div>
+          <div class="host-name">Joey Mulcahy</div>
+          <div class="host-tagline">Scaling Brand Creative with AI</div>
+          <div class="host-bio">
+            <p>Joey didn't start with a big agency or a team of designers. He started where most people start — overwhelmed by how much content brands needed and how expensive it was to produce. So he built a smarter system using AI.</p>
+            <p>Today, Joey helps creators, entrepreneurs, and brand builders replace expensive content production with AI-powered workflows that actually perform. He's developed proprietary systems for AI model testing, hook writing, and UGC production that are being used by hundreds of brands and freelancers worldwide.</p>
+            <p>If you're spending too much time or money on ads and content — or you want to build a skill that businesses are actively paying for right now — this training was built specifically for you.</p>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box">
+              <div class="stat-num">500+</div>
+              <div class="stat-label">Creators Trained</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">3</div>
+              <div class="stat-label">Core AI Workflows Built</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">5★</div>
+              <div class="stat-label">Rated Program</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 5: TESTIMONIALS ── -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-label">Real Results</div>
+      <h2 class="section-h2">Regular People. <span class="hl">Real Income.</span></h2>
+      <p class="section-sub">Here's what happens when you follow Joey's AI creative monetisation system.</p>
+      <div class="testi-grid">
+
+        <div class="testi-card fade-in">
+          <div class="testi-video">
+            <span class="testi-video-label">Video Review</span>
+            <div class="play-btn">▶</div>
+            <div class="result-badge">$0 → $4K/mo in 6 Weeks</div>
+          </div>
+          <div class="testi-body">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"I went from not knowing what a UGC ad was to landing my first two brand clients using Joey's AI workflow. <strong>Made back my investment 4x in the first month.</strong> This training is the real deal."</p>
+            <div class="testi-name">Amara K.</div>
+            <div class="testi-role">Freelance AI Creative, Lagos</div>
+          </div>
+        </div>
+
+        <div class="testi-card fade-in">
+          <div class="testi-video">
+            <span class="testi-video-label">Video Review</span>
+            <div class="play-btn">▶</div>
+            <div class="result-badge">Cut Ad Costs by 60%</div>
+          </div>
+          <div class="testi-body">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"We were spending $3,000 a month on content for our Shopify store. After applying the AI Product UGC Workflow, <strong>our monthly content bill dropped to under $300</strong> and our ROAS actually went up."</p>
+            <div class="testi-name">Marcus L.</div>
+            <div class="testi-role">eCom Brand Owner, Manchester</div>
+          </div>
+        </div>
+
+        <div class="testi-card fade-in">
+          <div class="testi-video">
+            <span class="testi-video-label">Video Review</span>
+            <div class="play-btn">▶</div>
+            <div class="result-badge">First Client in 11 Days</div>
+          </div>
+          <div class="testi-body">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"I'm a stay-at-home mum with zero design experience. Joey's Hook Guide was a game-changer. <strong>I landed my first $800 ad creative gig within 11 days</strong> of implementing what he teaches."</p>
+            <div class="testi-name">Sophie T.</div>
+            <div class="testi-role">New AI Creative Freelancer, Dublin</div>
+          </div>
+        </div>
+
+        <div class="testi-card fade-in">
+          <div class="testi-video">
+            <span class="testi-video-label">Video Review</span>
+            <div class="play-btn">▶</div>
+            <div class="result-badge">3x Faster Ad Production</div>
+          </div>
+          <div class="testi-body">
+            <div class="testi-stars">★★★★★</div>
+            <p class="testi-quote">"The AI model testing workflow alone is worth everything. <strong>We produce 3x more ad variants per week with the same size team</strong> — and the quality has visibly improved. Joey is ahead of the curve."</p>
+            <div class="testi-name">Ravi J.</div>
+            <div class="testi-role">Performance Marketing Lead, Sydney</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 6: REGISTER ── -->
+  <section id="register">
+    <div class="container">
+      <div class="register-wrap">
+        <div class="section-label" style="color: var(--accent-bright);">Claim Your Free Spot</div>
+        <h2 class="section-h2" style="color:#fff;">Start Your <span style="color:var(--accent-bright);">AI Income Stream</span> — It's Free</h2>
+        <p class="section-sub">Enter your details below. We'll send everything you need to join live and start making money with AI.</p>
+
+        <div class="form-card fade-in">
+          <h3>🎯 Claim Your Free Spot Now</h3>
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="e.g. Alex" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="you@email.com" />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number <span class="optional-tag">(optional — for SMS reminders)</span></label>
+            <input type="tel" id="phone" placeholder="+1 555 000 0000" />
+          </div>
+          <button class="form-btn">GET MY FREE ACCESS →</button>
+          <p class="privacy">🔒 Your info is safe. We never sell or spam. Unsubscribe anytime. By registering you agree to receive event reminders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 7: FINAL CTA ── -->
+  <section id="finalcta">
+    <div class="container">
+      <div class="finalcta-inner">
+        <div class="section-label" style="text-align:center;">Last Chance</div>
+        <h2 class="finalcta-h">
+          This Is the Skill <span style="color:var(--accent);">Brands Will Pay You For</span> — Starting This Month
+        </h2>
+        <p class="finalcta-sub">Don't sit on the sidelines while others build AI creative businesses. Grab your free spot, show up live, and leave with a system you can turn into income immediately.</p>
+        <a href="#register" class="btn btn-lg">JOIN THE TRAINING →</a>
+        <p class="scarcity" style="color:#d97706; margin-top:16px;">⚠️ Only 47 seats. No replay. Register now or miss this cohort.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 8: FOOTER ── -->
+  <footer>
+    <p class="footer-tagline">Helping Creators & Entrepreneurs Scale with AI-Powered Creative</p>
+    <p>Joey Mulcahy © 2025 | All Rights Reserved</p>
+    <p class="footer-disclaimer">Results shown are not typical and may vary. Individual outcomes depend on effort, experience, market conditions, and other factors. This free training is educational in nature and does not guarantee income or specific business results. Joey Mulcahy and affiliated entities make no claims of average earnings.</p>
+  </footer>
+
+  <script>
+    // ── COUNTDOWN TIMER ──
+    (function() {
+      var now = new Date();
+      var target = new Date(now);
+      target.setDate(target.getDate() + 7);
+      target.setHours(20, 0, 0, 0);
+      // Adjust to ET offset: UTC-5 (EST) or UTC-4 (EDT)
+      // We calculate target in local time and add ET offset
+      var etOffset = -5 * 60; // EST minutes
+      var localOffset = now.getTimezoneOffset();
+      var diff = (localOffset - etOffset) * 60 * 1000;
+      var targetTime = target.getTime() + diff;
+
+      function pad(n) { return n < 10 ? '0' + n : '' + n; }
+      function tick() {
+        var now = Date.now();
+        var rem = targetTime - now;
+        if (rem <= 0) {
+          document.getElementById('cd-days').textContent = '00';
+          document.getElementById('cd-hours').textContent = '00';
+          document.getElementById('cd-mins').textContent = '00';
+          document.getElementById('cd-secs').textContent = '00';
+          return;
+        }
+        var d = Math.floor(rem / 86400000);
+        var h = Math.floor((rem % 86400000) / 3600000);
+        var m = Math.floor((rem % 3600000) / 60000);
+        var s = Math.floor((rem % 60000) / 1000);
+        document.getElementById('cd-days').textContent = pad(d);
+        document.getElementById('cd-hours').textContent = pad(h);
+        document.getElementById('cd-mins').textContent = pad(m);
+        document.getElementById('cd-secs').textContent = pad(s);
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    // ── SCROLL FADE-IN ANIMATIONS ──
+    (function() {
+      var items = document.querySelectorAll('.agenda-item, .testi-card, .stat-box, .form-card, .fade-in');
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            // Stagger delay for siblings
+            var siblings = entry.target.parentElement.querySelectorAll('.agenda-item, .testi-card, .stat-box');
+            var idx = Array.prototype.indexOf.call(siblings, entry.target);
+            entry.target.style.transitionDelay = (idx * 0.1) + 's';
+            entry.target.classList.add('visible');
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function(el) { observer.observe(el); });
+    })();
+  </script>
+</body>
+</html>
